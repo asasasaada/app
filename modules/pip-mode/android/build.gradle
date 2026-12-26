@@ -1,0 +1,25 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.pipmode'
+version = '0.1.0'
+
+android {
+  namespace "expo.modules.pipmode"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+  lintOptions {
+    abortOnError false
+  }
+}
+
+dependencies {
+  // PiP モード変化の検知に AndroidX ComponentActivity の
+  // addOnPictureInPictureModeChangedListener / PictureInPictureModeChangedInfo を使う。
+  // (expo-modules-core は androidx.core だけを api で持ち、androidx.activity は含まない)
+  implementation "androidx.activity:activity:1.9.0"
+}

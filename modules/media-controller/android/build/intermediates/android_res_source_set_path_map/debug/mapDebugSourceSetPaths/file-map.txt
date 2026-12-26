@@ -1,0 +1,9 @@
+expo.modules.mediacontroller.media-controller-pngs-0 /home/nullpo/dev/app/modules/media-controller/android/build/generated/res/pngs/debug
+expo.modules.mediacontroller.media-controller-updated_navigation_xml-1 /home/nullpo/dev/app/modules/media-controller/android/build/generated/updated_navigation_xml/debug
+expo.modules.mediacontroller.media-controller-mergeDebugResources-2 /home/nullpo/dev/app/modules/media-controller/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir
+expo.modules.mediacontroller.media-controller-mergeDebugResources-3 /home/nullpo/dev/app/modules/media-controller/android/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir
+expo.modules.mediacontroller.media-controller-debug-4 /home/nullpo/dev/app/modules/media-controller/android/build/intermediates/merged_res/debug/mergeDebugResources
+expo.modules.mediacontroller.media-controller-debug-5 /home/nullpo/dev/app/modules/media-controller/android/build/intermediates/packaged_res/debug/packageDebugResources
+expo.modules.mediacontroller.media-controller-debug-6 /home/nullpo/dev/app/modules/media-controller/android/src/debug/res
+expo.modules.mediacontroller.media-controller-main-7 /home/nullpo/dev/app/modules/media-controller/android/src/main/res
+gradleHome-0 /home/nullpo/.gradle

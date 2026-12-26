@@ -1,0 +1,39 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="expo.modules.mediacontroller" >
+4
+5    <uses-sdk android:minSdkVersion="24" />
+5-->INJECTED
+5-->INJECTED
+6    <!--
+7    メディア連携用の通知リスナーサービス。
+8
+9    MediaSessionManager.getActiveSessions() は「有効な通知リスナーを持つ
+10    アプリ」にしか開放されないため、このサービスを宣言しておく。
+11    サービス自体は通知を読まない最小実装
+12    (expo.modules.mediacontroller.VeloMediaListenerService)。
+13    ユーザーが「通知へのアクセス」設定で許可すると、
+14    アクティブな MediaController (曲名・ジャケット・再生操作) が使えるようになる。
+15    -->
+16    <application>
+16-->/home/nullpo/dev/app/modules/media-controller/android/src/main/AndroidManifest.xml:12:3-22:17
+17        <service
+17-->/home/nullpo/dev/app/modules/media-controller/android/src/main/AndroidManifest.xml:13:5-21:15
+18            android:name="expo.modules.mediacontroller.VeloMediaListenerService"
+18-->/home/nullpo/dev/app/modules/media-controller/android/src/main/AndroidManifest.xml:14:7-75
+19            android:exported="true"
+19-->/home/nullpo/dev/app/modules/media-controller/android/src/main/AndroidManifest.xml:17:7-30
+20            android:label="VeloMap メディア連携"
+20-->/home/nullpo/dev/app/modules/media-controller/android/src/main/AndroidManifest.xml:15:7-37
+21            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" >
+21-->/home/nullpo/dev/app/modules/media-controller/android/src/main/AndroidManifest.xml:16:7-81
+22            <intent-filter>
+22-->/home/nullpo/dev/app/modules/media-controller/android/src/main/AndroidManifest.xml:18:7-20:23
+23                <action android:name="android.service.notification.NotificationListenerService" />
+23-->/home/nullpo/dev/app/modules/media-controller/android/src/main/AndroidManifest.xml:19:9-91
+23-->/home/nullpo/dev/app/modules/media-controller/android/src/main/AndroidManifest.xml:19:17-88
+24            </intent-filter>
+25        </service>
+26    </application>
+27
+28</manifest>

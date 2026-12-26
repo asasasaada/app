@@ -1,0 +1,92 @@
+{
+  "expo": {
+    "name": "VeloMap",
+    "slug": "personal-nav",
+    "version": "2.1.4",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "personalnav",
+    "splash": {
+      "image": "./assets/images/splash-icon.png",
+      "backgroundColor": "#007AFF",
+      "resizeMode": "contain"
+    },
+    "web": {
+      "favicon": "./assets/images/favicon.png"
+    },
+    "android": {
+      "package": "com.personalnav.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#007AFF",
+        "foregroundImage": "./assets/images/adaptive-icon.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "POST_NOTIFICATIONS",
+        "VIBRATE"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "現在地の取得とナビゲーションのために位置情報を利用します。",
+          "locationAlwaysAndWhenInUsePermission": "走行記録とバックグラウンドでのナビゲーションのために位置情報を利用します。",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true,
+          "androidForegroundServiceIcon": "./assets/foreground-service-icon.png"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 24,
+            "compileSdkVersion": 37,
+            "targetSdkVersion": 37,
+            "buildToolsVersion": "37.0.0"
+          }
+        }
+      ],
+      [
+        "@maplibre/maplibre-react-native",
+        {
+          "android": {
+            "locationEngine": "default"
+          }
+        }
+      ],
+      "expo-font",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundRecording": false
+        }
+      ],
+      "expo-asset",
+      "expo-notifications",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "音声入力のためにマイクを使用します。",
+          "speechRecognitionPermission": "音声認識のためにマイクを使用します。"
+        }
+      ],
+      "expo-sharing",
+      "./modules/pip-mode/app.plugin.js"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "c9356ebc-305a-4612-a383-854cc0805fd5"
+      }
+    }
+  }
+}
