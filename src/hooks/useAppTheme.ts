@@ -1,6 +1,13 @@
 import { useColorScheme } from 'react-native';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { dark, light, type AppPalette, type ThemeName } from '../theme';
+import {
+  dark,
+  light,
+  liquidDark,
+  liquidLight,
+  type AppPalette,
+  type ThemeName,
+} from '../theme';
 
 /**
  * いまの配色 (ライト / ダーク) を返す。
@@ -22,5 +29,14 @@ export function useThemeName(): ThemeName {
  * 画面を構成する各コンポーネントはこのフックから色を受け取る。
  */
 export function useAppTheme(): AppPalette {
-  return useThemeName() === 'dark' ? dark : light;
+  const themeName = useThemeName();
+  const liquidGlass = useLiquidGlassDesign();
+
+  if (liquidGlass) return themeName === 'dark' ? liquidDark : liquidLight;
+  return themeName === 'dark' ? dark : light;
+}
+
+/** 試験的機能「Liquid Glass デザイン」が有効かどうか。 */
+export function useLiquidGlassDesign(): boolean {
+  return useSettingsStore((state) => state.settings.liquidGlassDesign);
 }

@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import React, { useEffect, useState } from 'react';
 import {
   Animated,
@@ -10,7 +11,11 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useAppTheme } from '../hooks/useAppTheme';
+import {
+  useAppTheme,
+  useLiquidGlassDesign,
+  useThemeName,
+} from '../hooks/useAppTheme';
 import { useAppStore } from '../store/useAppStore';
 import { absoluteFill, glassBlur, radius, shadowFloating, spacing } from '../theme';
 
@@ -58,6 +63,8 @@ export function SubScreen({
 }: SubScreenProps): React.JSX.Element {
   const insets = useSafeAreaInsets();
   const palette = useAppTheme();
+  const liquidGlass = useLiquidGlassDesign();
+  const dark = useThemeName() === 'dark';
   const closeSubScreen = useAppStore((state) => state.closeSubScreen);
   const { width: screenWidth } = useWindowDimensions();
 
@@ -144,6 +151,25 @@ export function SubScreen({
         },
       ]}
     >
+      {liquidGlass && (
+        <>
+          <LinearGradient
+            colors={
+              dark
+                ? ['#082F49', '#134E4A', '#3B0764', '#111827']
+                : ['#BAE6FD', '#A7F3D0', '#FDE68A', '#FBCFE8']
+            }
+            locations={[0, 0.38, 0.72, 1]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={absoluteFill}
+            pointerEvents="none"
+          />
+          <View pointerEvents="none" style={styles.glassBlobTop} />
+          <View pointerEvents="none" style={styles.glassBlobBottom} />
+        </>
+      )}
+
       {/* 上部余白は安全余白 (ステータスバー分) + 18px。
           端末の時計・バッテリー表示と戻るボタンの間が詰まって
           見えるのを防ぐ (10px → 18px に拡張)。 */}
@@ -204,6 +230,24 @@ export function SubScreen({
 const styles = StyleSheet.create({
   container: {
     ...absoluteFill,
+  },
+  glassBlobTop: {
+    position: 'absolute',
+    top: -90,
+    right: -70,
+    width: 240,
+    height: 240,
+    borderRadius: 120,
+    backgroundColor: 'rgba(255, 255, 255, 0.28)',
+  },
+  glassBlobBottom: {
+    position: 'absolute',
+    bottom: -120,
+    left: -80,
+    width: 280,
+    height: 280,
+    borderRadius: 140,
+    backgroundColor: 'rgba(255, 255, 255, 0.20)',
   },
   header: {
     flexDirection: 'row',

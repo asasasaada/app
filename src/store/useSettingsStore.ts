@@ -44,6 +44,8 @@ const DEFAULT_SETTINGS: AppSettings = {
   speedMeterOffset: null,
   // 実走平均速度ベースの ETA は既定で OFF (従来のモデルを使う)。
   realRideEta: false,
+  // Liquid Glass デザインは試験的機能のため既定で OFF。
+  liquidGlassDesign: false,
 };
 
 const TRAVEL_MODES: TravelMode[] = ['driving', 'walking', 'cycling'];
@@ -129,6 +131,10 @@ function sanitizeSettings(loaded: Partial<AppSettings> | null): AppSettings {
       typeof loaded.realRideEta === 'boolean'
         ? loaded.realRideEta
         : DEFAULT_SETTINGS.realRideEta,
+    liquidGlassDesign:
+      typeof loaded.liquidGlassDesign === 'boolean'
+        ? loaded.liquidGlassDesign
+        : DEFAULT_SETTINGS.liquidGlassDesign,
   };
 }
 

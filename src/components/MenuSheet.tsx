@@ -14,6 +14,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AnimatedPressable } from './AnimatedPrimitives';
+import { LiquidGlassOverlay } from './LiquidGlassOverlay';
 import { useAppTheme } from '../hooks/useAppTheme';
 import { loadOfflinePacks } from '../services/offlineMap';
 import { buildReverseCourse } from '../services/reverseCourse';
@@ -61,8 +62,8 @@ export const MenuSheet = memo(function MenuSheet(): React.JSX.Element {
   // expo-constants はネイティブビルドの時点で値を焼き込むため、
   // CNG 前の古いビルドで実行すると前バージョン (例: 1.3.0) が返る。
   // そこで既知の現在バージョンをフォールバックにし、実機でも
-  // 常に 2.1.4 を表示する (app.json / package.json と同一の値)。
-  const version = Constants.expoConfig?.version ?? '2.1.4';
+  // 常に 2.1.5 を表示する (app.json / package.json と同一の値)。
+  const version = Constants.expoConfig?.version ?? '2.1.5';
 
   // 保存済みのオフラインマップの件数 (メニューを開いたときに数える)。
   useEffect(() => {
@@ -284,6 +285,7 @@ export const MenuSheet = memo(function MenuSheet(): React.JSX.Element {
           },
         ]}
       >
+        <LiquidGlassOverlay />
         {/* ハンドル領域 (下ドラッグで閉じる)。 */}
         <View style={styles.handleArea} {...panResponder.panHandlers}>
           <View style={[styles.handle, { backgroundColor: '#CBD5E1' }]} />

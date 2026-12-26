@@ -243,6 +243,13 @@ export interface AppSettings {
    */
   realRideEta: boolean;
   /**
+   * 試験的機能: Liquid Glass デザインを使うか。
+   *
+   * ON のとき、ルート・検索・ナビ・メニュー・設定などの操作面を
+   * 半透明のガラス質感へ切り替える。既定は OFF。
+   */
+  liquidGlassDesign: boolean;
+  /**
    * サイコンをドラッグで移動したときの位置 (画面左上からの px)。
    *
    * `null` なら既定位置 (左端・上から 30%) を使う。

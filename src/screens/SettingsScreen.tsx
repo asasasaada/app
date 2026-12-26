@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AnimatedSwitch } from '../components/AnimatedPrimitives';
+import { ExperimentalGlassSection } from '../components/ExperimentalGlassSection';
 import { SubScreen } from '../components/SubScreen';
 import { DEMO_SPEEDS } from '../config';
 import { useAppTheme, useThemeName } from '../hooks/useAppTheme';
@@ -122,6 +123,14 @@ export function SettingsScreen(): React.JSX.Element {
             onChange={(value) => set('theme', value)}
           />
         </Section>
+
+        {/* --- 試験的機能 (Liquid Glass) --- */}
+        <ExperimentalGlassSection
+          liquidGlassDesign={settings.liquidGlassDesign}
+          onChangeLiquidGlassDesign={(value) =>
+            set('liquidGlassDesign', value)
+          }
+        />
 
         {/* --- ルート --- */}
         <Section title="ルート" icon="map-outline">

@@ -11,6 +11,7 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import { AnimatedSegmentedControl, LoadingPulse } from './AnimatedPrimitives';
+import { LiquidGlassOverlay } from './LiquidGlassOverlay';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAppTheme } from '../hooks/useAppTheme';
 import { useAppStore } from '../store/useAppStore';
@@ -431,6 +432,7 @@ export const RoutePlanSheet = memo(function RoutePlanSheet(): React.JSX.Element 
           glassBlur,
         ]}
       >
+        <LiquidGlassOverlay />
         {/* ドラッグ領域: ハンドル + 要約行 (ここだけ上下スワイプでスナップ) */}
         <View
           style={styles.dragZone}

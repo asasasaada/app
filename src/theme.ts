@@ -134,6 +134,47 @@ export const dark: AppPalette = {
   glass: 'rgba(30, 41, 59, 0.90)',
 };
 
+/**
+ * 試験的機能「Liquid Glass デザイン」用のライト配色。
+ *
+ * 面を大きく透かし、地図や背景グラデーションの色が操作面へ
+ * 滲むようにする。縁は白いハイライトで定義し、文字の可読性は
+ * 濃いスレートで確保する。
+ */
+export const liquidLight: AppPalette = {
+  ...light,
+  base: '#DDEBFF',
+  surface: 'rgba(255, 255, 255, 0.58)',
+  sheet: 'rgba(255, 255, 255, 0.52)',
+  surfaceAlt: 'rgba(255, 255, 255, 0.42)',
+  accentSoft: 'rgba(0, 122, 255, 0.18)',
+  text: '#0B1B2B',
+  textSecondary: 'rgba(11, 27, 43, 0.72)',
+  textMuted: 'rgba(11, 27, 43, 0.56)',
+  border: 'rgba(255, 255, 255, 0.72)',
+  divider: 'rgba(11, 27, 43, 0.10)',
+  chip: 'rgba(255, 255, 255, 0.48)',
+  pressed: 'rgba(255, 255, 255, 0.30)',
+  glass: 'rgba(255, 255, 255, 0.46)',
+};
+
+/** 試験的機能「Liquid Glass デザイン」用のダーク配色。 */
+export const liquidDark: AppPalette = {
+  ...dark,
+  base: '#07111F',
+  surface: 'rgba(30, 41, 59, 0.58)',
+  sheet: 'rgba(15, 23, 42, 0.55)',
+  surfaceAlt: 'rgba(51, 65, 85, 0.52)',
+  accentSoft: 'rgba(96, 165, 250, 0.22)',
+  textSecondary: 'rgba(248, 250, 252, 0.78)',
+  textMuted: 'rgba(248, 250, 252, 0.60)',
+  border: 'rgba(255, 255, 255, 0.30)',
+  divider: 'rgba(255, 255, 255, 0.14)',
+  chip: 'rgba(51, 65, 85, 0.55)',
+  pressed: 'rgba(255, 255, 255, 0.14)',
+  glass: 'rgba(30, 41, 59, 0.48)',
+};
+
 export const spacing = {
   xs: 4,
   sm: 8,

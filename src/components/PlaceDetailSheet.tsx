@@ -27,6 +27,7 @@ import { haversine } from '../utils/geo';
 import { evaluateOpeningHours, openingHoursFromOpenNow, openingHoursLine } from '../utils/openingHours';
 import { categoryInfoForValue } from '../utils/placeCategories';
 import { FadeUpIn, LoadingPulse } from './AnimatedPrimitives';
+import { LiquidGlassOverlay } from './LiquidGlassOverlay';
 import { glassBlur, radius, shadow, shadowFloating, spacing } from '../theme';
 
 /** ドラッグハンドルの色 (ライト / ダーク共通のシンプルグレー)。 */
@@ -199,6 +200,7 @@ export const PlaceDetailSheet = memo(function PlaceDetailSheet(): React.JSX.Elem
           glassBlur,
         ]}
       >
+        <LiquidGlassOverlay />
         {/* ハンドルバー */}
         <View style={[styles.handle, { backgroundColor: HANDLE_COLOR }]} />
 
