@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AnimatedSwitch } from '../components/AnimatedPrimitives';
+import { ExperimentalGlassSection } from '../components/ExperimentalGlassSection';
 import { SubScreen } from '../components/SubScreen';
 import { DEMO_SPEEDS } from '../config';
 import { useAppTheme, useThemeName } from '../hooks/useAppTheme';
@@ -123,6 +124,16 @@ export function SettingsScreen(): React.JSX.Element {
           />
         </Section>
 
+        {/* --- 試験的機能 (Liquid Glass) --- */}
+        <ExperimentalGlassSection
+          showBuildings3D={settings.showBuildings3D}
+          showTerrain3D={settings.showTerrain3D}
+          realRideEta={settings.realRideEta}
+          onChangeBuildings3D={(value) => set('showBuildings3D', value)}
+          onChangeTerrain3D={(value) => set('showTerrain3D', value)}
+          onChangeRealRideEta={(value) => set('realRideEta', value)}
+        />
+
         {/* --- ルート --- */}
         <Section title="ルート" icon="map-outline">
           <Text style={[styles.sectionHint, { color: palette.textMuted }]}>
@@ -155,26 +166,9 @@ export function SettingsScreen(): React.JSX.Element {
 
         {/* --- 地図 --- */}
         <Section title="地図" icon="layers-outline">
-          <ToggleRow
-            title="3D建物表示 (立体マップ)"
-            description={
-              settings.showBuildings3D
-                ? '建物を立体的に表示し、2本指で上下にドラッグすると地図を傾けられます'
-                : 'オフ (軽量な平面マップ・チルト操作は無効)'
-            }
-            value={settings.showBuildings3D}
-            onChange={(value) => set('showBuildings3D', value)}
-          />
-          <ToggleRow
-            title="3D地形起伏・太陽影 (テレイン)"
-            description={
-              settings.showTerrain3D
-                ? '山や谷に起伏の陰影を描き、時間帯で光の色が変わります (朝夕は暖色・夜は月明かり風)'
-                : 'オフ (陰影なしのフラットな地図)'
-            }
-            value={settings.showTerrain3D}
-            onChange={(value) => set('showTerrain3D', value)}
-          />
+          <Text style={[styles.sectionHint, { color: palette.textMuted }]}>
+            3D建物表示と3D地形・太陽影の切り替えは、上の「試験的機能」へ移動しました。
+          </Text>
           <Text style={[styles.footnote, { color: palette.textMuted }]}>
             3D 表示は建物の多い区域でGPU負荷が上がります。{'\n'}
             傾きは最大 60° まで、地図を 2 本指で上下にドラッグして調整します。{'\n'}
