@@ -13,6 +13,7 @@ import { directionAndThenVoiceKey, directionVoiceKey } from '../services/voiceGu
 import { glassBlur, radius, shadowFloating } from '../theme';
 import { formatDistanceWithUnit } from '../utils/format';
 import { turnDirectionLabel } from '../utils/turnPoints';
+import { LiquidGlassOverlay } from './LiquidGlassOverlay';
 import { directionIcon, maneuverIcon } from './maneuverIcons';
 import { useMapControls } from './MapCanvas';
 import { NavDemoControls } from './NavDemoControls';
@@ -172,6 +173,7 @@ export const NavBanner = memo(function NavBanner({ compact = false }: { compact?
           isMessage ? title : `${title} 先で${message}。タップで再度音声案内、長押しでカメラを切り替え`
         }
       >
+        <LiquidGlassOverlay borderRadius={24} />
         <View
           style={[
             styles.iconBox,

@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SpringIn } from './AnimatedPrimitives';
+import { LiquidGlassOverlay } from './LiquidGlassOverlay';
 import { useAppTheme } from '../hooks/useAppTheme';
 import { useSelectedRoute } from '../hooks/useActiveRoute';
 import { fetchRoute } from '../services/routing';
@@ -387,6 +388,7 @@ export const NavStatusCard = memo(function NavStatusCard(): React.JSX.Element {
           },
         ]}
       >
+        <LiquidGlassOverlay borderRadius={24} />
         {/*
           ステータス行 (残り時間・到着・残り距離)。
           タップでクイックメニューを開閉する。走行中でも押しやすいよう

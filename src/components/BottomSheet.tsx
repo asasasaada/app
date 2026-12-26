@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAppTheme } from '../hooks/useAppTheme';
+import { LiquidGlassOverlay } from './LiquidGlassOverlay';
 import { absoluteFill, glassBlur, radius, shadow } from '../theme';
 
 interface BottomSheetProps {
@@ -274,6 +275,7 @@ export function BottomSheet({
           },
         ]}
       >
+        <LiquidGlassOverlay />
         {showHandle && (
           <View style={styles.handleArea} {...panResponder.panHandlers}>
             <View style={[styles.handle, { backgroundColor: '#CBD5E1' }]} />

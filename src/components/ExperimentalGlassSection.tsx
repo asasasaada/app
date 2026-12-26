@@ -11,12 +11,8 @@ import { AnimatedSwitch, FadeUpIn } from './AnimatedPrimitives';
 type IoniconName = React.ComponentProps<typeof Ionicons>['name'];
 
 interface ExperimentalGlassSectionProps {
-  showBuildings3D: boolean;
-  showTerrain3D: boolean;
-  realRideEta: boolean;
-  onChangeBuildings3D: (value: boolean) => void;
-  onChangeTerrain3D: (value: boolean) => void;
-  onChangeRealRideEta: (value: boolean) => void;
+  liquidGlassDesign: boolean;
+  onChangeLiquidGlassDesign: (value: boolean) => void;
 }
 
 interface ExperimentalItem {
@@ -40,16 +36,12 @@ interface ExperimentalItem {
  * 3. 左上から入る光のグラデーションと縁のスペキュラハイライト
  * 4. ガラス面の内側に置く、弱いバイブラントフィル
  *
- * Apple の指針どおり、ガラスはこの操作パネルだけに限定し、
- * 中の行までガラス化する「ガラス・オン・ガラス」は避ける。
+ * パネル自体が完成形のプレビューになっており、トグルを ON にすると
+ * ルート・検索・ナビ・メニュー・設定などの操作面へ同じ質感が広がる。
  */
 export function ExperimentalGlassSection({
-  showBuildings3D,
-  showTerrain3D,
-  realRideEta,
-  onChangeBuildings3D,
-  onChangeTerrain3D,
-  onChangeRealRideEta,
+  liquidGlassDesign,
+  onChangeLiquidGlassDesign,
 }: ExperimentalGlassSectionProps): React.JSX.Element {
   const themeName = useThemeName();
   const dark = themeName === 'dark';
@@ -91,31 +83,13 @@ export function ExperimentalGlassSection({
 
   const items: ExperimentalItem[] = [
     {
-      key: 'buildings',
-      icon: 'business-outline',
-      title: '3D建物表示',
-      description: '建物を立体化し、地図を傾けて眺められます',
-      value: showBuildings3D,
-      onChange: onChangeBuildings3D,
-      gradient: ['#38BDF8', '#2563EB'],
-    },
-    {
-      key: 'terrain',
-      icon: 'triangle-outline',
-      title: '3D地形・太陽影',
-      description: '山の陰影と、時間帯で変わる光を描きます',
-      value: showTerrain3D,
-      onChange: onChangeTerrain3D,
-      gradient: ['#34D399', '#059669'],
-    },
-    {
-      key: 'eta',
-      icon: 'speedometer-outline',
-      title: '脚力学習ETA',
-      description: '実走ペースから到着時刻を予測します',
-      value: realRideEta,
-      onChange: onChangeRealRideEta,
-      gradient: ['#FBBF24', '#F97316'],
+      key: 'liquid-glass',
+      icon: 'sparkles-outline',
+      title: 'Liquid Glassデザイン',
+      description: 'ルート・検索・ナビ・メニュー・設定をガラス質感にします',
+      value: liquidGlassDesign,
+      onChange: onChangeLiquidGlassDesign,
+      gradient: ['#38BDF8', '#6366F1'],
     },
   ];
 
@@ -239,7 +213,7 @@ export function ExperimentalGlassSection({
               </View>
               <Text style={[styles.title, { color: textColor }]}>試験的機能</Text>
               <Text style={[styles.subtitle, { color: secondaryColor }]}>
-                正式版より先に試せる、新しい走りのための実験室です。
+                正式版より先に試せる、新しい見た目のための実験室です。
               </Text>
             </View>
             <View
@@ -297,7 +271,7 @@ export function ExperimentalGlassSection({
           </View>
 
           <Text style={[styles.footnote, { color: secondaryColor }]}>
-            試験中のため、表示や電池消費が不安定な場合があります。
+            ONにするとアプリ全体の操作面がガラス質感になります。試験中のため、表示や電池消費が不安定な場合があります。
           </Text>
         </View>
 
